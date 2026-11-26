@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffcc00">
+  <title>Preparar un envío | Correos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegación principal">
+    <div class="container">
+        <a class="navbar-brand" href="#inicio"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Correos</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#destinatario">Destinatario</a></li>
+            <li class="nav-item"><a class="nav-link" href="#direccion-entrega">Dirección</a></li>
+            <li class="nav-item"><a class="nav-link" href="#datos-contacto">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="#paquete-servicios">Paquete y extras</a></li>
+          </ul>
+        </div>
+    </div>
+    </nav>
+
+<main class="container py-4 py-lg-5" id="inicio">
+    <header class="intro-panel mb-4 mb-lg-5">
+        <p class="eyebrow mb-2">Gestión de envíos</p>
+        <h1 class="display-6 fw-semibold mb-2">Prepara tu envío</h1>
+        <p class="text-secondary mb-0">Cuéntanos qué necesitas. Los campos adicionales aparecen solo cuando los necesitas.</p>
+    </header>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-7">
+            
+            <form class="row g-3 needs-validation form-panel" id="correosFormulario" novalidate>
+
+                <!-- SECCIÓN 1: DATOS DESTINATARIO -->
+                <div class="col-12 section-heading" id="destinatario">
+                    <p class="section-step mb-1">01 · A quién enviamos</p>
+                    <h2 class="h4 mb-0">Datos del destinatario</h2>
+                </div>
+
+                  <!-- Tipo destinatario -->
+                <div class="col-12">
+                    <label for="tipoUsuario" class="form-label">Elige destinatario<span class="text-danger">*</span></label>
+                    <select class="form-select" id="tipoUsuario" aria-describedby="ayudaTipoUsuario errorTipoUsuario" required>
+                        <option value="" selected>Seleccione...</option>
+                        <option value="usuario">Usuario</option>
+                        <option value="empresaUsuario">Empresa</option>
+                    </select>
+                    <div class="form-text" id="ayudaTipoUsuario">Los datos personales o de empresa cambiarán según tu elección.</div>
+                    <div class="invalid-feedback" id="errorTipoUsuario">
+                        El tipo de destinatario es obligatorio.
+                    </div>
+                </div>
+
+                 <!-- Nombre -->
+                <div class="col-12 col-md-4 d-none" id="bloqueNombre">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control" id="nombre" placeholder="Nombre completo">
+                        <div class="invalid-feedback" id="errorNombre">
+                           Introduce el nombre,  mínimo 2 caracteres.
+                        </div>
+                    </div>
+                </div>
+
+                <!--Primer apellido -->
+                <div class="col-12 col-md-4 d-none" id="bloquePrimerApellido">
+                    <label for="primerApellido" class="form-label">Primer apellido</label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control" id="primerApellido" placeholder="Primer apellido">
+                        <div class="invalid-feedback" id="errorPrimerApellido">
+                            Introduce el apellido,  mínimo 2 caracteres.
+                        </div>
+                    </div>
+                </div>
+
+                  <!-- Segundo Apellido -->
+                <div class="col-12 col-md-4 d-none" id="bloqueSegundoApellido">
+                    <label for="segundoApellido" class="form-label">Segundo apellido</label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control" id="segundoApellido" placeholder="Segundo apellido">
+                        <div class="invalid-feedback" id="errorSegundoApellido">
+                            Introduce el segundo apellido,  mínimo 2 caracteres.
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Campo de Nombre de la Empresa -->
+                <div class="col-12 d-none" id="bloqueNombreEmpresa">
+                    <label for="empresa" class="form-label">Empresa</label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control" id="empresa" placeholder="Empresa">
+                        <div class="invalid-feedback" id="errorEmpresa">
+                        Introduce el nombre, mínimo 2 caracteres.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tipo de Documento -->
+                <div class="col-12 col-md-5">
+                    <label for="tipoDocumento" class="form-label">Tipo de Documento <span class="text-danger">*</span></label>
+                    <select class="form-select" id="tipoDocumento" required>
+                        <option value="" selected>Seleccione tipo...</option>
+                        <option value="NIF">NIF</option>
+                        <option value="NIE">NIE</option>
+                        <option value="CIF">CIF</option>
+                    </select>
+                    <div class="invalid-feedback" id="errorTipoDocumento">
+                        Seleccione un tipo de documento.
+                    </div>
+                </div>
+
+                <!-- Número de Documento -->
+                <div class="col-12 col-md-7">
+                    <label for="numDocumento" class="form-label">Número de Documento <span class="text-danger">*</span></label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control" id="numDocumento" placeholder="Número validado según tipo">
+                        <div class="invalid-feedback" id="errorNumDocumento">
+                            El número de documento no es válido para el tipo seleccionado.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: DIRECCIÓN -->
+                <div class="col-12 section-heading mt-4" id="direccion-entrega">
+                    <p class="section-step mb-1">02 · Dónde llega</p>
+                    <h2 class="h4 mb-0">Dirección de entrega</h2>
+                </div>
+
+                <!-- Tipo de Vía -->
+                <div class="col-12 col-md-4">
+                    <label for="tipoVia" class="form-label">Tipo de Vía <span class="text-danger">*</span></label>
+                    <select class="form-select" id="tipoVia">
+                        <option value="">Seleccione...</option>
+                        <option value="calle">Calle</option>
+                        <option value="avda">Avda.</option>
+                        <option value="plaza">Plaza</option>
+                        <option value="camino">Camino</option>
+                        <option value="carretera">Carretera</option>
+                    </select>
+                     <div class="invalid-feedback" id="errorTipoVia">
+                        El tipo de vía es obligatorio.
+                    </div>
+                </div>
+
+                <!-- Nombre de la Vía -->
+                <div class="col-12 col-md-8">
+                    <label for="nombreVia" class="form-label">Nombre de la vía <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="nombreVia" placeholder="Nombre de la calle/vía" required>
+                    <div class="invalid-feedback" id="errorNombreVia">
+                        El nombre de la vía es obligatorio.
+                    </div>
+                </div>
+
+                <!-- Número, Bloque, Escalera (Opcionales, máx 5 car) -->
+                <div class="col-12 col-sm-4">
+                    <label for="numeroVivienda" class="form-label">Número <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="numeroVivienda" maxlength="5" placeholder="Máx 5" required>
+                    <div class="invalid-feedback" id="errorNumeroVivienda">
+                            Numero obligatorio.
+                    </div>
+                </div>
+                <div class="col-12 col-sm-4">
+                    <label for="bloque" class="form-label">Bloque</label>
+                    <input type="text" class="form-control" id="bloque" maxlength="5" placeholder="Máx 5">
+                    <div class="invalid-feedback" id="errorBloque">
+                            Bloque obligatorio.
+                    </div>
+                </div>
+                <div class="col-12 col-sm-4">
+                    <label for="escalera" class="form-label">Escalera <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="escalera" maxlength="5" placeholder="Máx 5" required>
+                    <div class="invalid-feedback" id="errorEscalera">
+                            Escalera obligatoria.
+                    </div>
+                </div>
+
+                <!-- Código Postal -->
+                <div class="col-12 col-md-6">
+                    <label for="cp" class="form-label">Código Postal <span class="text-danger">*</span></label>
+                    <div class="input-group has-validation">
+                        <input type="text" class="form-control" id="cp" placeholder="5 dígitos" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required>
+                        <div class="invalid-feedback" id="errorCP">
+                            Código postal no válido (debe tener 5 dígitos numéricos correspondientes a una provincia).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Provincia -->
+                <div class="col-12 col-md-6">
+                    <label for="provincia" class="form-label">Provincia</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="provincia" placeholder="Autocompletada" readonly>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: CONTACTO -->
+                <div class="col-12 section-heading mt-4" id="datos-contacto">
+                    <p class="section-step mb-1">03 · Cómo contactarte</p>
+                    <h2 class="h4 mb-0">Datos de contacto</h2>
+                </div>
+
+                <!-- Teléfono / Móvil SMS -->
+                <div class="col-12 col-md-6">
+                    <label for="telefono" class="form-label">Móvil SMS / Teléfono <span class="text-danger">*</span></label>
+                    <div class="input-group has-validation">
+                        <input type="tel" class="form-control" id="telefono" placeholder="9 dígitos (6, 7 o 9)" inputmode="tel" autocomplete="tel" required>
+                        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                         <div class="invalid-feedback" id="errorTelefono">
+                            Debe tener 9 dígitos y comenzar por 6, 7 o 9.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Opcional -->
+                <div class="col-12 col-md-6">
+                    <label for="Email" class="form-label">Email (Opcional)</label>
+                    <div class="input-group has-validation">
+                        <input type="email" class="form-control" id="Email" placeholder="name@example.com">
+                        <span class="input-group-text">@</span>
+                        <div class="invalid-feedback" id="errorEmail">
+                            Email no válido, debe contener un @ y un dominio correcto.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 4: PAQUETE Y SERVICIOS -->
+                <div class="col-12 section-heading mt-4" id="paquete-servicios">
+                    <p class="section-step mb-1">04 · Detalles del envío</p>
+                    <h2 class="h4 mb-0">Paquete y servicios adicionales</h2>
+                </div>
+
+                <!-- Dimensiones (Ancho, Largo, Alto) -->
+                <div class="col-4">
+                    <label for="ancho" class="form-label">Ancho (cm) <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="ancho" placeholder="cm" min="0.01" step="any" inputmode="decimal" required>
+                    <div class="invalid-feedback" id="errorAncho">
+                            Ancho obligatorio.
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label for="largo" class="form-label">Largo (cm) <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="largo" placeholder="cm" min="0.01" step="any" inputmode="decimal" required>
+                    <div class="invalid-feedback" id="errorLargo">
+                            Largo obligatorio.
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label for="alto" class="form-label">Alto (cm) <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="alto" placeholder="cm" min="0.01" step="any" inputmode="decimal" required>
+                    <div class="invalid-feedback" id="errorAlto">
+                            Alto obligatorio.
+                    </div>
+                </div>
+
+                <!-- Peso Real -->
+                <div class="col-12 col-md-6">
+                    <label for="pesoReal" class="form-label">Peso Real (kg) <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="pesoReal" placeholder="Ej: 2.50" min="0.01" step="0.01" inputmode="decimal" required>
+                    <div class="invalid-feedback" id="errorPesoReal">
+                        Formato obligatorio: número entero con dos decimales (ej: 1.50).
+                    </div>
+                </div>
+
+                <!-- Peso Volumétrico Calculado -->
+                <div class="col-12 col-md-6">
+                    <label for="pesoVolumetrico" class="form-label">Peso Volumétrico (kg)</label>
+                    <input type="text" class="form-control" id="pesoVolumetrico" placeholder="Calculado automáticamente" readonly>
+                    <div class="form-text">Fórmula estándar: (Ancho × Largo × Alto) / 5000</div>
+                </div>
+
+                <!-- Check Envío de Vuelta -->
+                <div class="col-12 mt-3 service-option">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="checkEnvioVuelta" aria-controls="bloqueFechaVuelta">
+                        <label class="form-check-label fw-bold" for="checkEnvioVuelta">Preparar envío de vuelta asociado</label>
+                    </div>
+                </div>
+
+                <!-- Campo Fecha Límite Envío de Vuelta (Condicional) -->
+                <div class="col-12 d-none conditional-panel" id="bloqueFechaVuelta">
+                    <label for="fechaVuelta" class="form-label">Fecha límite envío de vuelta <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="fechaVuelta" placeholder="dd/mm/aaaa">
+                    <div class="invalid-feedback" id="errorFechaVuelta">
+                        La fecha debe tener formato dd/mm/aaaa y ser superior a 7 días respecto a hoy.
+                    </div>
+                </div>
+
+                <!-- Check Seguro a todo riesgo -->
+                <div class="col-12 mt-2 service-option">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="checkSeguro" aria-controls="bloqueImporteSeguro">
+                        <label class="form-check-label fw-bold" for="checkSeguro">Seguro a todo riesgo</label>
+                    </div>
+                </div>
+
+                <!-- Importe Asegurado (Condicional) -->
+                <div class="col-12 d-none conditional-panel" id="bloqueImporteSeguro">
+                    <label for="importeSeguro" class="form-label">Importe Asegurado (€) <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="importeSeguro" placeholder="Ej: 150.00">
+                    <div class="invalid-feedback" id="errorImporteSeguro">
+                        Introduzca un importe numérico válido.
+                    </div>
+                </div>
+
+                <!-- Check Reembolso a cuenta -->
+                <div class="col-12 mt-2 service-option">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="checkReembolso" aria-controls="bloqueReembolso">
+                        <label class="form-check-label fw-bold" for="checkReembolso">Reembolso a cuenta</label>
+                    </div>
+                </div>
+
+                <!-- Bloque Reembolso (Importe e IBAN) -->
+                <div class="col-12 d-none conditional-panel" id="bloqueReembolso">
+                    <div class="row g-3 p-3 border rounded bg-light">
+                        <div class="col-12 col-md-6">
+                            <label for="importeReembolso" class="form-label">Importe Reembolso (€) <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="importeReembolso" placeholder="Ej: 45.50">
+                            <div class="invalid-feedback" id="errorImporteReembolso">
+                                Importe obligatorio y numérico.
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="iban" class="form-label">Número de cuenta IBAN <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="iban" placeholder="ESXX XXXX XXXX...">
+                            <div class="invalid-feedback" id="errorIban">
+                                Introduzca un IBAN válido (Ej: ES + 22 dígitos).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Observaciones -->
+                <div class="col-12 mt-3">
+                    <div class="form-floating">
+                        <textarea class="form-control observations-input" placeholder="Observaciones del envío" id="observaciones" maxlength="150" aria-describedby="contadorObservaciones"></textarea>
+                        <label for="observaciones">Observaciones (opcional)</label>
+                    </div>
+                    <div class="form-text text-end" id="contadorObservaciones" aria-live="polite">0/150</div>
+                </div>
+
+                <!-- Botón de Envío -->
+                 <div class="col-12 d-flex justify-content-end mt-4">
+                    <button class="btn btn-primary btn-lg px-4" id="botonEnviar" type="submit">Validar y Enviar</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</main>
+
+<!-- MODAL SIMPLIFICADO -->
+<div class="modal fade" id="modalSencillo" tabindex="-1" aria-labelledby="modalSencilloLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modalSencilloLabel">Resultado de la Validación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body" id="modalSencilloCuerpo">
+        <!-- Se llena dinámicamente -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts de Bootstrap y lógica JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/provincias.js"></script>
+<script src="js/validaciones.js"></script>
+<script src="js/funcionesAuxiliares.js"></script>
+<script src="js/comprobaciones.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

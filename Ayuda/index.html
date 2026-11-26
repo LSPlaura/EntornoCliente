@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda a la infancia</title>
+    <style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #333333;
+        scroll-behavior: smooth; 
+    }
+
+    .cabezera {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        background-color: rgb(187, 16, 25);
+        color: white;
+        padding: 0 2rem; 
+        box-sizing: border-box;
+    }
+
+    .cabezera-izq {
+        display: flex; 
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .cabezera-izq img {
+        width: 100%;
+        max-width: 300px;
+        min-width: 100px;
+        height: auto;
+    }
+
+    .cabezera-izq h1 {
+        font-size: clamp(1.5rem, 4vw, 3.5rem);
+        margin: 0;
+        white-space: nowrap;
+        font-weight: 700;
+    }
+
+    .cabezera-der {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        margin: 0;
+        padding: 0;
+        font-size: clamp(0.8rem, 1.5vw, 2rem);
+        gap: 2px; 
+    }
+
+    .cabezera-der h1,
+    .cabezera-der h2 {
+        margin: 0;
+        padding: 0;
+        padding-left: 2rem;
+        line-height: 1.2;
+    }
+
+    .cabezera-der h2 {
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .menu-caja {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: row;
+        list-style: none;
+        background-color: rgb(230, 65, 65);
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        box-sizing: border-box;
+        box-shadow: 0px 2px 2px #9e9c9c;
+    }
+
+    .menu li {
+        flex: 1 1 0;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .menu li a {
+        display: block;
+        width: 100%;
+        padding: 1.5rem 1rem;
+        box-sizing: border-box;
+        color: white;
+        text-decoration: none;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
+    }
+
+    .menu li a:hover {
+        background-color: rgb(177, 27, 27);
+    }
+
+    #inicio, #linea-info, #seccion-contacto {
+        scroll-margin-top: 70px;
+    }
+
+    .inicio {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        align-items: center;
+        background-color: #ffffff;
+        box-sizing: border-box;
+        padding: 2.5rem;
+    }
+
+    .inicio-izq {
+        flex: 1;
+        padding: 2rem;
+        box-sizing: border-box;
+    }
+
+    .inicio-izq img {
+        width: 100%;
+        max-width: 600px;
+        min-width: 200px;
+        height: auto;
+        border-radius: 8px;
+    }
+
+    .inicio-der {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 2rem;
+        box-sizing: border-box;
+    }
+
+    .subtitulo-comunidad {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bandera-pequena {
+        width: 40px;
+        height: auto;
+    }
+
+    .inicio-der h2, 
+    .inicio-der h3 {
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .inicio-der h2 {
+        color: #c31a1a;
+        font-size: clamp(1.5rem, 4vw, 3.5rem);
+        font-weight: 700;
+    }
+
+    .inicio-der h3 {
+        color: #555;
+        font-size: clamp(1.1rem, 2vw, 1.8rem);
+        font-weight: 500;
+    }
+
+    .banner-explicativo {
+        padding: 1rem 5rem;
+    }
+
+    .banner-explicativo h3 {
+        padding: 2rem;
+        border-radius: 5px;
+        background-color: rgb(230, 65, 65);
+        color: #fdfdfd;
+        font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+        font-weight: 500;
+        margin: 0;
+        line-height: 1.5;
+        text-align: justify;
+    }
+
+    .contenido-linea-telefonica {
+        padding: 1rem 5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .tarjeta-seccion {
+        padding: 1rem;
+    }
+
+    .tarjeta-seccion span {
+        font-size: 1.05rem;
+        line-height: 1.5;
+        color: #444;
+    }
+
+    .tarjeta-seccion h3 {
+        color: #c31a1a;
+        margin-top: 0;
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .tarjeta-seccion ul {
+        margin: 0;
+        padding-left: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        font-size: 1.05rem;
+        line-height: 1.5;
+        color: #444;
+    }
+
+    .tarjeta-seccion ul li strong {
+        color: #222;
+    }
+
+    .contacto {
+        padding: 2rem 5rem 3rem 5rem;
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        background-color: #eaeaea;
+    }
+
+    .contacto .tarjeta-seccion {
+        background-color: transparent;
+    }
+
+    .codigo-qr {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .codigo-qr img {
+        width: 100px;
+        height: 100px;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+
+    .codigo-qr-texto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .codigo-qr-texto span:first-child {
+        font-weight: bold;
+        color: #c31a1a;
+        font-size: 1.2rem;
+    }
+
+    .codigo-qr-texto span:last-child {
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .informacion-contacto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+
+    .informacion-contacto h3 {
+        color: #c31a1a;
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .informacion-contacto span {
+        font-size: 1.05rem;
+        line-height: 1.4;
+        color: #333;
+    }
+    </style>
+</head>
+<body>
+    <div class="cabezera">
+        <div class="cabezera-izq">
+            <img src="assets/BanderaMadrid.jpg" alt="Bandera Comunidad de Madrid">
+            <h1>Línea telefónica</h1>
+        </div>
+        <div class="cabezera-der">
+            <h1>Ayuda a la infancia</h1>
+            <h2>116 111</h2>
+        </div>
+    </div>
+    <div class="menu-caja">
+        <ul class="menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#linea-info">Línea telefónica</a></li>
+            <li><a href="#seccion-contacto">Contacto</a></li>
+        </ul>
+    </div>
+    <div class="inicio" id="inicio">
+        <div class="inicio-izq">
+            <img src="depresion.jpg" alt="Imagen principal">
+        </div>
+        <div class="inicio-der">
+            <h2>Queremos escucharte</h2>
+            <div class="subtitulo-comunidad">
+                <h3>Comunidad de Madrid</h3>
+                <img src="assets/BanderaMadrid.jpg" alt="Bandera Comunidad de Madrid" class="bandera-pequena">
+            </div>
+        </div>
+    </div>
+    <div class="linea-telefonica">
+        <div class="banner-explicativo">
+            <h3>La Línea de Ayuda a la Infancia es un servicio especializado de
+                atención telefónica, al que podrán dirigirse niños, adolescentes y
+                adultos para consultar cualquier tipo de problemática relacionada
+                con menores.</h3>
+        </div>
+            
+        <div class="contenido-linea-telefonica" id="linea-info">
+            <div class="tarjeta-seccion">
+                <h3>¿A quién se dirige?</h3>
+                <span>A niños, adolescentes y adultos para consultar cualquier tipo de problemática relacionada con menores.</span>
+            </div>
+
+            <div class="tarjeta-seccion">
+                <h3>¿Cuáles son sus objetivos?</h3>
+                <ul>
+                    <li>Proporcionar una respuesta profesional e individual de fácil acceso a los problemas y preocupaciones planteados por los niños.</li>
+                    <li>Prestar orientación personal, social, psicológica y jurídica, llevada a cabo por un equipo multidisciplinar especializado en cada una de estas áreas.</li>
+                    <li>En el supuesto de ser necesario, derivación de los casos a la red de recursos de atención a la infancia, haciendo el seguimiento de estos hasta su resolución.</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta-seccion">
+                <h3>Características</h3>
+                <ul>
+                    <li>Funciona todos los días del año, las 24 horas del día.</li>
+                    <li>Cuenta con un equipo de trabajo multiprofesional especializado en menores.</li>
+                    <li>Atiende las llamadas efectuadas en el territorio de la Comunidad de Madrid.</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta-seccion">
+                <h3>Modalidades de intervención</h3>
+                <ul>
+                    <li><b>Atención Psicológica:</b> orientación sobre la problemática planteada.</li>
+                    <li><b>Atención Social:</b> Información sobre recursos sociales de la Comunidad de Madrid y derivación hacia los servicios más adecuados en función de la demanda.</li>
+                    <li><b>Atención Jurídica:</b> Información sobre recursos jurídicos de la Comunidad de Madrid.</li>
+                    <li>Seguimiento de las llamadas telefónicas que lo precisen y coordinación con los recursos a los que se ha derivado.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="contacto" id="seccion-contacto">
+        <div class="tarjeta-seccion codigo-qr">
+            <img src="assets/qr.png" alt="Código QR">
+            <div class="codigo-qr-texto">
+                <span>Código QR</span>
+                <span>Mediante este código QR podrá descargarse la información en su dispositivo móvil.</span>
+            </div>
+        </div>
+
+        <div class="tarjeta-seccion informacion-contacto">
+            <h3>Información de Contacto</h3>
+            <span><b>Teléfono gratuito:</b> 116 111</span>
+            <span><b>Dirección:</b> C/ Manuel de Falla, 7</span>
+            <span><b>Código Postal:</b> 28036, Madrid</span>
+            <span><b>Correo electrónico:</b> infancia.adolescencia@madrid.org</span>
+        </div>
+    </div>
+</body>
+</html>
